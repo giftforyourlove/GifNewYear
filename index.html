@@ -27,6 +27,7 @@ h1{font-size:28px;line-height:1.35;margin:12px 0}
 .item{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
 .num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
 .icon{font-size:44px;flex:none}
+.pic{width:96px;height:96px;object-fit:cover;border-radius:10px;flex:none}
 .item h3{margin:0 0 4px;font-size:18px}
 .item p{margin:0 0 8px;color:var(--muted);font-size:14px}
 .price{color:var(--btn);font-weight:800;font-size:18px;margin-right:10px}
@@ -59,10 +60,11 @@ const items=[
 ["☕","ชุดแก้วกาแฟ","เหมาะกับคนรักกาแฟและชา",159,"https://s.shopee.co.th/30qVKA22PR"],
 ["🫙","เซ็ตยาหม่อง","พกพาสะดวก กลิ่นสมุนไพรคุ้นเคย",299,"https://s.shopee.co.th/8poIGwqJY7"],
 ["🥣","เซตถ้วยเซรามิก","ลายเรียบสวย ใช้ได้ทุกวัน",299,"https://s.shopee.co.th/6VQNUj2o26"]];
+function fb(img,i){const n=+(img.dataset.n||0)+1;const e=['jpg','png','jpeg'];if(n<e.length){img.dataset.n=n;img.src='p'+(i+1)+'.'+e[n];}else{img.outerHTML='<div class="icon">'+items[i][0]+'</div>';}}
 const list=document.getElementById("list");
 items.forEach((it,i)=>{
   const d=document.createElement("div");d.className="item";
-  d.innerHTML=`<div class="num">${i+1}</div><div class="icon">${it[0]}</div><div><h3>${it[1]}</h3><p>${it[2]}</p><span class="price">฿${it[3]}</span><a class="buy" href="${it[4]}" target="_blank" rel="noopener">สั่งซื้อที่ Shopee</a></div>`;
+  d.innerHTML=`<div class="num">${i+1}</div><img class="pic" src="p${i+1}.jpg" alt="${it[1]}" onerror="fb(this,${i})"><div><h3>${it[1]}</h3><p>${it[2]}</p><span class="price">฿${it[3]}</span><a class="buy" href="${it[4]}" target="_blank" rel="noopener">สั่งซื้อที่ Shopee</a></div>`;
   list.appendChild(d);
 });
 </script>
