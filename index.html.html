@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>10 ของขวัญจับฉลาก งบไม่เกิน 300 บาท</title>
+<meta name="claude:search" content="หน้าเว็บบทความแนะนำสินค้า รวม 10 ของขวัญจับฉลากปีใหม่ราคาไม่เกิน 300 บาท มีหัวเว็บสีเขียว เมนู กล่องสรุป และการ์ดสินค้าพร้อมปุ่มสั่งซื้อ ดีไซน์คล้ายเว็บข่าวสุขภาพ">
+<style>
+:root{--bg:#fff;--text:#1d2530;--muted:#6b7480;--brand:#4abcab;--soft:#e6f5f2;--card:#fff;--line:#e5e8ec;--btn:#ff6b4a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181d;--text:#eef1f4;--muted:#9aa4af;--soft:#1c2e2b;--card:#1b2026;--line:#2a313a}}
+:root[data-theme="dark"]{--bg:#14181d;--text:#eef1f4;--muted:#9aa4af;--soft:#1c2e2b;--card:#1b2026;--line:#2a313a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans Thai",system-ui,sans-serif;line-height:1.6}
+header{background:var(--brand);padding:16px 20px;color:#fff;font-size:22px;font-weight:800}
+header small{display:block;font-size:13px;font-weight:400}
+nav{display:flex;gap:20px;overflow-x:auto;padding:12px 20px;border-bottom:1px solid var(--line);white-space:nowrap;color:var(--muted)}
+nav b{color:var(--brand)}
+main{max-width:760px;margin:auto;padding:16px 20px 40px}
+.crumb{font-size:13px;color:var(--muted)}
+h1{font-size:28px;line-height:1.35;margin:12px 0}
+.meta{font-size:14px;color:var(--muted)}
+.share{display:flex;gap:10px;margin:14px 0}
+.share span{border:1px solid var(--line);border-radius:20px;padding:4px 14px;font-size:14px;color:var(--muted)}
+.summary{background:var(--soft);border-radius:12px;padding:16px;font-weight:700;text-align:center}
+.hero{height:220px;border-radius:12px;margin:20px 0;display:flex;align-items:center;justify-content:center;font-size:90px;background:linear-gradient(135deg,#d7263d,#ff8a5c)}
+.item{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.icon{font-size:44px;flex:none}
+.item h3{margin:0 0 4px;font-size:18px}
+.item p{margin:0 0 8px;color:var(--muted);font-size:14px}
+.price{color:var(--btn);font-weight:800;font-size:18px;margin-right:10px}
+.item button{background:var(--btn);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:14px;font-family:inherit}
+#msg{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1d2530;color:#fff;padding:10px 18px;border-radius:20px;display:none}
+</style>
+</head>
+<body>
+<header>MY GIFT SHOP<small>เว็บแนะนำของขวัญที่คุณเลือก</small></header>
+<nav><b>GIFT</b><span>หน้าแรก</span><span>ของขวัญผู้หญิง</span><span>ของขวัญผู้ชาย</span><span>งบ 300</span><span>ปีใหม่</span></nav>
+<main>
+  <div class="crumb">gift › ไอเดียของขวัญ › 10 ของขวัญจับฉลาก งบไม่เกิน 300 บาท</div>
+  <h1>10 ของขวัญจับฉลาก ของขวัญปีใหม่ งบไม่เกิน 300 บาท ถูกใจสายเฮลธ์ตี้ ใช้ได้จริง</h1>
+  <div class="meta">แก้ไขเมื่อ 21 ธันวาคม 2569 · อ่าน 1,248 ครั้ง</div>
+  <div class="share"><span>Facebook</span><span>LINE</span><span>คัดลอกลิงก์</span></div>
+  <div class="summary">ซื้ออะไรดีให้คนจับได้ใช้จริง ลองดูไอเดียของขวัญปีใหม่ที่ให้ได้ทั้งหญิงและชาย ชอบชิ้นไหนก็กดสั่งได้เลย</div>
+  <div class="hero">🎁</div>
+  <div id="list"></div>
+</main>
+<div id="msg"></div>
+<script>
+const items=[
+["🧴","ขวดน้ำเก็บอุณหภูมิ","เก็บเย็นได้นาน พกไปทำงานหรือออกกำลังกาย",249],
+["🍵","ชุดชาสมุนไพร","ชาซองรวมรส ชงง่าย กลิ่นหอมผ่อนคลาย",159],
+["🕯️","เทียนหอมอโรมา","กลิ่นอ่อนๆ เหมาะวางโต๊ะทำงานหรือหัวเตียง",199],
+["💪","ยางยืดออกกำลังกาย","เซ็ตเล็ก ใช้ที่บ้านได้ ไม่กินที่",129],
+["🥜","ถั่วและผลไม้อบแห้ง","ขนมเพื่อสุขภาพ แพ็กสวย ให้ได้ทุกวัย",189],
+["📓","สมุดบันทึกสุขภาพ","จดอาหาร การนอน และเป้าหมายประจำวัน",99],
+["🧘","ลูกบอลนวดคลายกล้ามเนื้อ","คลายปวดเมื่อยจากการนั่งทำงานนานๆ",149],
+["🧣","ผ้าห่มผืนเล็ก","นุ่ม พับเก็บง่าย ใช้ในออฟฟิศได้",299],
+["🧼","สบู่สมุนไพรเซ็ตมินิ","ชุดทดลองหลายกลิ่น ถนอมผิว",179],
+["😴","ผ้าปิดตานอน","ช่วยให้นอนสบายขึ้น พกไปเที่ยวได้",119]];
+const list=document.getElementById("list");
+items.forEach((it,i)=>{
+  const d=document.createElement("div");d.className="item";
+  d.innerHTML=`<div class="num">${i+1}</div><div class="icon">${it[0]}</div><div><h3>${it[1]}</h3><p>${it[2]}</p><span class="price">฿${it[3]}</span><button>สั่งซื้อ</button></div>`;
+  d.querySelector("button").onclick=()=>{const m=document.getElementById("msg");m.textContent="เพิ่ม “"+it[1]+"” แล้ว";m.style.display="block";setTimeout(()=>m.style.display="none",1800)};
+  list.appendChild(d);
+});
+</script>
+</body>
+</html>
