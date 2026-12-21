@@ -30,7 +30,7 @@ h1{font-size:28px;line-height:1.35;margin:12px 0}
 .item h3{margin:0 0 4px;font-size:18px}
 .item p{margin:0 0 8px;color:var(--muted);font-size:14px}
 .price{color:var(--btn);font-weight:800;font-size:18px;margin-right:10px}
-.item button{background:var(--btn);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:14px;font-family:inherit}
+.item .buy{background:var(--btn);color:#fff;border-radius:8px;padding:8px 14px;font-size:14px;text-decoration:none;display:inline-block}
 #msg{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1d2530;color:#fff;padding:10px 18px;border-radius:20px;display:none}
 </style>
 </head>
@@ -49,21 +49,20 @@ h1{font-size:28px;line-height:1.35;margin:12px 0}
 <div id="msg"></div>
 <script>
 const items=[
-["🧴","ขวดน้ำเก็บอุณหภูมิ","เก็บเย็นได้นาน พกไปทำงานหรือออกกำลังกาย",249],
-["🍵","ชุดชาสมุนไพร","ชาซองรวมรส ชงง่าย กลิ่นหอมผ่อนคลาย",159],
-["🕯️","เทียนหอมอโรมา","กลิ่นอ่อนๆ เหมาะวางโต๊ะทำงานหรือหัวเตียง",199],
-["💪","ยางยืดออกกำลังกาย","เซ็ตเล็ก ใช้ที่บ้านได้ ไม่กินที่",129],
-["🥜","ถั่วและผลไม้อบแห้ง","ขนมเพื่อสุขภาพ แพ็กสวย ให้ได้ทุกวัย",189],
-["📓","สมุดบันทึกสุขภาพ","จดอาหาร การนอน และเป้าหมายประจำวัน",99],
-["🧘","ลูกบอลนวดคลายกล้ามเนื้อ","คลายปวดเมื่อยจากการนั่งทำงานนานๆ",149],
-["🧣","ผ้าห่มผืนเล็ก","นุ่ม พับเก็บง่าย ใช้ในออฟฟิศได้",299],
-["🧼","สบู่สมุนไพรเซ็ตมินิ","ชุดทดลองหลายกลิ่น ถนอมผิว",179],
-["😴","ผ้าปิดตานอน","ช่วยให้นอนสบายขึ้น พกไปเที่ยวได้",119]];
+["🧴","TYESO กระบอกน้ำเก็บอุณหภูมิ","พกพาสะดวก ใช้ได้ทั้งที่ทำงานและออกกำลังกาย",220,"https://s.shopee.co.th/8VBRqe4ENe"],
+["🌿","หินหอมระเหย","วางโต๊ะหรือหัวเตียง ให้กลิ่นหอมเบาๆ",150,"https://s.shopee.co.th/9KkYrFn3Vh"],
+["🕯️","เทียนหอม","กลิ่นหอมผ่อนคลาย ของขวัญที่ให้ได้ทุกคน",299,"https://s.shopee.co.th/1gL7jG0YBr"],
+["💪","ลูกกลิ้งบริหารหน้าท้อง","อุปกรณ์ออกกำลังกายที่บ้าน เก็บง่าย",299,"https://s.shopee.co.th/4LLsuEwLyW"],
+["📷","กล้องจิ๋วพวงกุญแจ","ตัวเล็กน่ารัก ห้อยกระเป๋าได้",375,"https://s.shopee.co.th/qm0jvPLIf"],
+["📸","กล้องดิจิตอล","ถ่ายรูปเก็บความทรงจำ สไตล์วินเทจ",230,"https://s.shopee.co.th/60U6tVBYn5"],
+["🎁","เซ็ตของขวัญ","จัดชุดพร้อมให้ ไม่ต้องห่อเอง",239,"https://s.shopee.co.th/1qeXvyTcZ4"],
+["☕","ชุดแก้วกาแฟ","เหมาะกับคนรักกาแฟและชา",159,"https://s.shopee.co.th/30qVKA22PR"],
+["🫙","เซ็ตยาหม่อง","พกพาสะดวก กลิ่นสมุนไพรคุ้นเคย",299,"https://s.shopee.co.th/8poIGwqJY7"],
+["🥣","เซตถ้วยเซรามิก","ลายเรียบสวย ใช้ได้ทุกวัน",299,"https://s.shopee.co.th/6VQNUj2o26"]];
 const list=document.getElementById("list");
 items.forEach((it,i)=>{
   const d=document.createElement("div");d.className="item";
-  d.innerHTML=`<div class="num">${i+1}</div><div class="icon">${it[0]}</div><div><h3>${it[1]}</h3><p>${it[2]}</p><span class="price">฿${it[3]}</span><button>สั่งซื้อ</button></div>`;
-  d.querySelector("button").onclick=()=>{const m=document.getElementById("msg");m.textContent="เพิ่ม “"+it[1]+"” แล้ว";m.style.display="block";setTimeout(()=>m.style.display="none",1800)};
+  d.innerHTML=`<div class="num">${i+1}</div><div class="icon">${it[0]}</div><div><h3>${it[1]}</h3><p>${it[2]}</p><span class="price">฿${it[3]}</span><a class="buy" href="${it[4]}" target="_blank" rel="noopener">สั่งซื้อที่ Shopee</a></div>`;
   list.appendChild(d);
 });
 </script>
