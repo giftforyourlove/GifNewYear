@@ -55,3 +55,20 @@ insert into public.products (name,description,price,category,affiliate_url) valu
 
 insert into public.articles (title,excerpt,content,category,published) values
 ('10 ของขวัญจับฉลาก งบไม่เกิน 300 บาท','รวมไอเดียของขวัญปีใหม่ที่ให้ได้ทั้งหญิงและชาย เลือกชิ้นที่ถูกใจได้เลย','กำลังมองหาของขวัญจับฉลากที่ราคาไม่เกิน 300 บาทอยู่หรือเปล่า? ลองเลือกของใช้ในชีวิตประจำวัน เช่น กระบอกน้ำ เทียนหอม แก้วกาแฟ หรือเซ็ตของขวัญ\n\nก่อนสั่งซื้ออย่าลืมตรวจสอบราคา รายละเอียดสินค้า และค่าจัดส่งที่หน้าร้านอีกครั้ง','ของขวัญ',true);
+
+-- Link products to articles so each article can show an ordered product list.
+create table if not exists public.article_products (
+  article_id uuid not null references public.articles(id) on delete cascade,
+  product_id uuid not null references public.products(id) on delete cascade,
+  sort_order integer not null default 0,
+  created_at timestamptz not null default now(),
+  primary key (article_id, product_id)
+);
+alter table public.article_products enable row level security;
+drop policy if exists "Public read article product links" on public.article_products;
+create policy "Public read article product links" on public.article_products for select using (
+  exists (select 1 from public.articles a where a.id = article_id and a.published = true)
+  and exists (select 1 from public.products p where p.id = product_id and p.active = true)
+);
+drop policy if exists "Authenticated manage article product links" on public.article_products;
+create policy "Authenticated manage article product links" on public.article_products for all to authenticated using (true) with check (true);
