@@ -33,12 +33,20 @@ alter table public.articles enable row level security;
 drop policy if exists "Public read active products" on public.products;
 create policy "Public read active products" on public.products for select using (active = true);
 drop policy if exists "Authenticated manage products" on public.products;
-create policy "Authenticated manage products" on public.products for all to authenticated using (true) with check (true);
+drop policy if exists "Only TARIKA admin manages products" on public.products;
+create policy "Only TARIKA admin manages products" on public.products
+for all to authenticated
+using (lower(coalesce(auth.jwt() ->> 'email', '')) = 'tarika.trktrk@gmail.com')
+with check (lower(coalesce(auth.jwt() ->> 'email', '')) = 'tarika.trktrk@gmail.com');
 
 drop policy if exists "Public read published articles" on public.articles;
 create policy "Public read published articles" on public.articles for select using (published = true);
 drop policy if exists "Authenticated manage articles" on public.articles;
-create policy "Authenticated manage articles" on public.articles for all to authenticated using (true) with check (true);
+drop policy if exists "Only TARIKA admin manages articles" on public.articles;
+create policy "Only TARIKA admin manages articles" on public.articles
+for all to authenticated
+using (lower(coalesce(auth.jwt() ->> 'email', '')) = 'tarika.trktrk@gmail.com')
+with check (lower(coalesce(auth.jwt() ->> 'email', '')) = 'tarika.trktrk@gmail.com');
 
 -- Seed the 10 products from the original TARIKA page. Run once on a new project.
 insert into public.products (name,description,price,category,affiliate_url) values
@@ -71,4 +79,8 @@ create policy "Public read article product links" on public.article_products for
   and exists (select 1 from public.products p where p.id = product_id and p.active = true)
 );
 drop policy if exists "Authenticated manage article product links" on public.article_products;
-create policy "Authenticated manage article product links" on public.article_products for all to authenticated using (true) with check (true);
+drop policy if exists "Only TARIKA admin manages article product links" on public.article_products;
+create policy "Only TARIKA admin manages article product links" on public.article_products
+for all to authenticated
+using (lower(coalesce(auth.jwt() ->> 'email', '')) = 'tarika.trktrk@gmail.com')
+with check (lower(coalesce(auth.jwt() ->> 'email', '')) = 'tarika.trktrk@gmail.com');
