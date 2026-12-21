@@ -1,8 +1,79 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>บทความ | TARIKA</title><style>
-:root{--brand:#43ad9e;--ink:#20312f;--muted:#71817e;--line:#e3ece9;--bg:#f7fbfa;--accent:#f06b4e}*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:system-ui,'Noto Sans Thai',sans-serif;line-height:1.85}.top{background:var(--brand);color:white;padding:18px max(20px,calc((100% - 960px)/2));font-size:24px;font-weight:850}main{max-width:960px;margin:22px auto;padding:0 20px 70px}.crumb,a{color:#338f82}.meta{color:var(--muted);font-size:13px}.intro{font-size:17px;line-height:1.9;margin:12px 0 22px}.cover{display:block;width:100%;max-height:560px;object-fit:cover;border-radius:4px;margin:20px 0 28px}.body{white-space:pre-wrap;font-size:16px;line-height:1.95;margin:20px 0 32px}.back{display:inline-block;margin:12px 0}.product-list{margin-top:34px}.product{padding:0;margin:34px 0 46px;overflow:hidden}.product h2{font-size:23px;line-height:1.5;margin:0 0 14px}.product img{display:block;width:100%;max-height:560px;object-fit:cover;background:#f5f8f7;margin:0 0 18px}.desc{color:#465650;font-size:16px;line-height:1.95;margin:12px 0 16px;white-space:pre-wrap}.buyrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin-top:18px}.price{font-size:27px;font-weight:850;color:var(--accent)}.buy{display:inline-block;background:#ff704f;color:white;text-decoration:none;padding:11px 22px;border-radius:7px;font-weight:750}.empty{color:var(--muted);font-size:14px}.endnote{background:#f4faf8;padding:20px;border-radius:10px;margin-top:36px;white-space:pre-wrap}@media(max-width:560px){main{padding-left:16px;padding-right:16px}.product h2{font-size:21px}.product img{max-height:420px}.buy{width:100%;text-align:center}.buyrow{align-items:stretch}}
-</style></head><body><header class="top">ᴛᴀʀɪᴋᴀ ✲</header><main><a class="back" href="index.html">← กลับหน้าแรก</a><div id="article">กำลังโหลดบทความ...</div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script>
-const demo={title:'10 ของขวัญจับฉลาก งบไม่เกิน 300 บาท',excerpt:'รวมไอเดียของขวัญปีใหม่ที่ให้ได้ทั้งหญิงและชาย เลือกชิ้นที่ถูกใจได้เลย',content:'เลือกของขวัญจับฉลากให้คนรับได้ใช้จริง ไม่จำเป็นต้องมีราคาแพง\n\nลองเลือกจากของใช้ในชีวิตประจำวัน เช่น กระบอกน้ำ เทียนหอม แก้วกาแฟ หรือเซ็ตของขวัญ โดยอย่าลืมตรวจสอบราคาและรายละเอียดสินค้าก่อนสั่งซื้อ',category:'ของขวัญ'};
-const id=new URLSearchParams(location.search).get('id');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function productCard(p,i){return `<section class="product"><h2>${String(i+1).padStart(2,'0')}. ${esc(p.name)}</h2>${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">`:''}<p class="desc">${esc(p.description||'')}</p><div class="buyrow"><span class="price">฿${Number(p.price||0).toLocaleString('th-TH')}</span>${p.affiliate_url?`<a class="buy" href="${esc(p.affiliate_url)}" target="_blank" rel="nofollow sponsored noopener">ดูสินค้า / สั่งซื้อ</a>`:''}</div></section>`}
-async function load(){let a=demo,products=[];if(window.TARIKA_CONFIG?.SUPABASE_URL&&window.TARIKA_CONFIG?.SUPABASE_ANON_KEY&&window.supabase){const sb=window.supabase.createClient(TARIKA_CONFIG.SUPABASE_URL,TARIKA_CONFIG.SUPABASE_ANON_KEY);const {data}=await sb.from('articles').select('*').eq('id',id).eq('published',true).maybeSingle();if(data){a=data;const {data:links}=await sb.from('article_products').select('sort_order,products(*)').eq('article_id',id).order('sort_order');products=(links||[]).map(x=>x.products).filter(p=>p&&p.active)}}document.title=a.title+' | TARIKA';document.getElementById('article').innerHTML=`<div class="crumb">TARIKA › ${esc(a.category||'บทความ')}</div><h1>${esc(a.title)}</h1><div class="meta">บทความจาก TARIKA ✲</div>${a.cover_image?`<img class="cover" src="${esc(a.cover_image)}" alt="${esc(a.title)}">`:''}<p class="intro"><b>${esc(a.excerpt||'')}</b></p>${a.content?`<div class="body">${esc(a.content)}</div>`:''}${products.length?`<div class="product-list"><h2>สินค้าแนะนำ</h2>${products.map(productCard).join('')}</div>`:''}`}
-load();</script></body></html>
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ไอเดียของขวัญจาก TARIKA">
+<title>บทความ | TARIKA</title>
+<style>
+:root{--brand:#68b9ad;--ink:#242b36;--muted:#87909d;--line:#e3e8ed;--accent:#f47756;--bg:#fff;--soft:#e9f5f2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,'Noto Sans Thai',sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}.top{background:#fff;border-bottom:1px solid var(--line);padding:15px max(20px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:25px;font-weight:850;letter-spacing:1px;color:#3b9c8f}.top a.back{font-size:14px;color:#438f85}
+main{max-width:1120px;margin:0 auto;padding:24px 20px 70px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:10px}
+h1{font-size:clamp(25px,3.4vw,39px);line-height:1.42;margin:8px 0 12px;font-weight:850}
+.meta{font-size:14px;color:var(--muted);margin-bottom:17px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 18px}
+.actions button,.actions a{border:1px solid var(--line);border-radius:24px;background:#fff;color:#697482;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}
+.actions .facebook{background:#3979ed;border-color:#3979ed;color:#fff}
+.intro{background:var(--soft);border-radius:15px;padding:18px 22px;text-align:center;font-size:18px;font-weight:700;margin:18px 0 24px}
+.cover{height:270px;border-radius:16px;margin:0 0 24px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(115deg,#cc3845,#f28b63);font-size:94px}
+.cover img{width:100%;height:100%;object-fit:cover}
+.body{white-space:pre-wrap;font-size:16px;line-height:1.9;margin:0 0 25px;color:#49545f}
+.list-title{font-size:23px;margin:25px 0 13px}
+.product-list{display:grid;gap:16px}
+.product{display:grid;grid-template-columns:58px 105px 1fr;gap:15px;align-items:center;border:1px solid var(--line);border-radius:17px;padding:15px 17px;min-height:145px;background:#fff}
+.number{width:46px;height:46px;border-radius:50%;background:var(--brand);color:white;display:grid;place-items:center;font-size:20px;font-weight:800}
+.thumb{width:92px;height:92px;border-radius:12px;display:grid;place-items:center;background:#f7f9f8;font-size:42px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:contain}
+.product h3{font-size:20px;line-height:1.4;margin:0 0 7px}
+.desc{color:var(--muted);font-size:15px;margin:0 0 8px;white-space:pre-wrap}
+.buyrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.price{font-size:22px;font-weight:850;color:var(--accent)}
+.buy{display:inline-block;background:var(--accent);color:white;padding:8px 17px;border-radius:10px;font-weight:750;font-size:15px}
+.empty{color:var(--muted);padding:18px;border:1px dashed var(--line);border-radius:12px}
+.endnote{background:#f7faf9;padding:17px;border-radius:12px;margin-top:26px;color:#65716f;font-size:13px}
+@media(max-width:600px){main{padding:18px 14px 50px}.cover{height:205px}.product{grid-template-columns:42px 70px 1fr;gap:10px;padding:12px;min-height:120px}.number{width:38px;height:38px;font-size:17px}.thumb{width:68px;height:76px;font-size:34px}.product h3{font-size:16px}.desc{font-size:13px}.price{font-size:19px}.buy{padding:7px 13px;font-size:13px}.intro{font-size:15px;padding:15px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo">ᴛᴀʀɪᴋᴀ ✲</div><a class="back" href="index.html">← กลับหน้าแรก</a></header>
+<main><div id="article">กำลังโหลดบทความ...</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
+<script>
+const demo={title:'10 ของขวัญจับฉลาก งบไม่เกิน 300 บาท ถูกใจสายเฮลธ์ตี้ ใช้ได้จริง',excerpt:'ซื้ออะไรดีให้คนจับได้ใช้จริง ลองดูไอเดียของขวัญปีใหม่ที่ให้ได้ทั้งหญิงและชาย ชอบชิ้นไหนก็กดสั่งได้เลย',content:'เลือกของขวัญจับฉลากให้คนรับได้ใช้จริง ไม่จำเป็นต้องมีราคาแพง ลองเลือกจากของใช้ในชีวิตประจำวัน เช่น กระบอกน้ำ เทียนหอม แก้วกาแฟ หรือเซ็ตของขวัญ โดยอย่าลืมตรวจสอบราคาและรายละเอียดสินค้าก่อนสั่งซื้อ',category:'ของขวัญ'};
+const demoProducts=[
+{name:'TYESO กระบอกน้ำเก็บอุณหภูมิ',description:'พกพาสะดวก ใช้ได้ทั้งที่ทำงานและออกกำลังกาย',price:220,category:'ของขวัญ',emoji:'🧴',affiliate_url:'https://s.shopee.co.th/8VBRqe4ENe'},
+{name:'หินหอมระเหย',description:'วางโต๊ะหรือหัวเตียง ให้กลิ่นหอมเบาๆ',price:150,category:'ของใช้',emoji:'🌿',affiliate_url:'https://s.shopee.co.th/9KkYrFn3Vh'},
+{name:'เทียนหอม',description:'กลิ่นหอมผ่อนคลาย ของขวัญที่ให้ได้ทุกคน',price:299,category:'ของขวัญ',emoji:'🕯️',affiliate_url:'https://s.shopee.co.th/1gL7jG0YBr'},
+{name:'ลูกกลิ้งบริหารหน้าท้อง',description:'อุปกรณ์ออกกำลังกายที่บ้าน เก็บง่าย',price:299,category:'ไลฟ์สไตล์',emoji:'🏋️',affiliate_url:'https://s.shopee.co.th/4LLsuEwLyW'},
+{name:'กล้องจิ๋วพวงกุญแจ',description:'ตัวเล็กน่ารัก ห้อยกระเป๋าได้',price:375,category:'ของขวัญ',emoji:'📷',affiliate_url:'https://s.shopee.co.th/qm0jvPLIf'},
+{name:'กล้องดิจิตอล',description:'ถ่ายรูปเก็บความทรงจำ สไตล์วินเทจ',price:230,category:'ไลฟ์สไตล์',emoji:'📸',affiliate_url:'https://s.shopee.co.th/60U6tVBYn5'},
+{name:'เซ็ตของขวัญ',description:'จัดชุดพร้อมให้ ไม่ต้องห่อเอง',price:239,category:'ของขวัญ',emoji:'🎁',affiliate_url:'https://s.shopee.co.th/1qeXvyTcZ4'},
+{name:'ชุดแก้วกาแฟ',description:'เหมาะกับคนรักกาแฟและชา',price:159,category:'ของใช้',emoji:'☕',affiliate_url:'https://s.shopee.co.th/30qVKA22PR'},
+{name:'เซ็ตยาหม่อง',description:'พกพาสะดวก กลิ่นสมุนไพรคุ้นเคย',price:299,category:'ของใช้',emoji:'🫙',affiliate_url:'https://s.shopee.co.th/8poIGwqJY7'},
+{name:'เซตถ้วยเซรามิก',description:'ลายเรียบสวย ใช้ได้ทุกวัน',price:299,category:'ของใช้',emoji:'🥣',affiliate_url:'https://s.shopee.co.th/6VQNUj2o26'}
+];
+const id=new URLSearchParams(location.search).get('id');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function productCard(p,i){return `<section class="product"><div class="number">${i+1}</div><div class="thumb">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">`:({ 'TYESO กระบอกน้ำเก็บอุณหภูมิ':'🧴','หินหอมระเหย':'🌿','เทียนหอม':'🕯️','ลูกกลิ้งบริหารหน้าท้อง':'🏋️','กล้องจิ๋วพวงกุญแจ':'📷','กล้องดิจิตอล':'📸','เซ็ตของขวัญ':'🎁','ชุดแก้วกาแฟ':'☕','เซ็ตยาหม่อง':'🫙','เซตถ้วยเซรามิก':'🥣'}[p.name]||'🛍️')}</div><div><h3>${esc(p.name)}</h3><p class="desc">${esc(p.description||'')}</p><div class="buyrow"><span class="price">฿${Number(p.price||0).toLocaleString('th-TH')}</span>${p.affiliate_url?`<a class="buy" href="${esc(p.affiliate_url)}" target="_blank" rel="nofollow sponsored noopener">สั่งซื้อ</a>`:''}</div></div></section>`}
+async function load(){
+ let a=demo,products=demoProducts,client=null;
+ if(window.TARIKA_CONFIG?.SUPABASE_URL&&window.TARIKA_CONFIG?.SUPABASE_ANON_KEY&&window.supabase){
+  try{client=window.supabase.createClient(TARIKA_CONFIG.SUPABASE_URL,TARIKA_CONFIG.SUPABASE_ANON_KEY);
+   if(id){const {data}=await client.from('articles').select('*').eq('id',id).eq('published',true).maybeSingle();if(data){a=data;const {data:links}=await client.from('article_products').select('sort_order,products(*)').eq('article_id',id).order('sort_order');products=(links||[]).map(x=>x.products).filter(p=>p&&p.active)}}
+  }catch(e){console.warn('ใช้ข้อมูลตัวอย่างแทน',e)}
+ }
+ const countKey='tarika_article_views_'+(id||'demo');let views=Number(localStorage.getItem(countKey)||0)+1;localStorage.setItem(countKey,String(views));
+ document.title=a.title+' | TARIKA';
+ const cover=a.cover_image?`<div class="cover"><img src="${esc(a.cover_image)}" alt="${esc(a.title)}"></div>`:`<div class="cover" aria-label="ภาพของขวัญ">🎁</div>`;
+ document.getElementById('article').innerHTML=`<div class="crumb">TARIKA › ${esc(a.category||'บทความ')}</div><h1>${esc(a.title)}</h1><div class="meta">แก้ไขล่าสุด ${new Date(a.updated_at||a.created_at||Date.now()).toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'})} · อ่าน ${views.toLocaleString('th-TH')} ครั้ง</div>
+ <div class="actions"><a class="facebook" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}" target="_blank" rel="noopener">แชร์ Facebook</a><button onclick="window.open('https://line.me/R/msg/text/?'+encodeURIComponent(document.title+' '+location.href),'_blank')">LINE</button><button onclick="copyLink()">คัดลอกลิงก์</button></div>
+ <div class="intro">${esc(a.excerpt||'ไอเดียของขวัญที่คัดสรรมาให้')}</div>${cover}
+ ${a.content?`<div class="body">${esc(a.content)}</div>`:''}
+ <h2 class="list-title">สินค้าแนะนำ</h2><div class="product-list">${products.length?products.map(productCard).join(''):'<div class="empty">ยังไม่มีสินค้าในบทความนี้</div>'}</div>
+ <div class="endnote">หมายเหตุ: TARIKA อาจได้รับค่าคอมมิชชันจากลิงก์ Affiliate โดยไม่มีค่าใช้จ่ายเพิ่มเติมสำหรับผู้ซื้อ โปรดตรวจสอบราคาและรายละเอียดล่าสุดที่ร้านค้าก่อนสั่งซื้อ</div>`;
+}
+async function copyLink(){try{await navigator.clipboard.writeText(location.href);alert('คัดลอกลิงก์แล้ว')}catch(e){prompt('คัดลอกลิงก์นี้',location.href)}}
+load();
+</script></body></html>
