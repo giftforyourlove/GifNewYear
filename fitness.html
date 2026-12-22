@@ -36,6 +36,17 @@ h1{font-size:28px;line-height:1.35;margin:12px 0}
 .spec{margin-top:10px;font-size:14px;color:var(--muted)}.spec b{color:var(--text)}
 .item>div:last-child{flex:1;min-width:0}
 .note{background:var(--soft);border-radius:12px;padding:14px;margin-top:22px;font-size:13px;color:var(--muted)}
+
+.item{display:block;border:0;background:none;padding:0 0 30px;margin:0 0 34px;border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.item h3{margin:0;font-size:22px;line-height:1.4}
+.big{width:100%;max-height:560px;object-fit:contain;border-radius:14px;background:var(--soft);display:block}
+.icon{height:260px;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:110px}
+.item p{margin:16px 0 12px;font-size:16px;line-height:1.85;color:var(--text)}
+.spec{margin-top:0;font-size:15px;line-height:1.9}
+.spec a{color:var(--btn);font-weight:700;text-decoration:underline}
+.btns{display:inline-flex;gap:8px;flex-wrap:wrap;vertical-align:middle}
+.item .buy.lz{background:#0f146d}
 </style>
 </head>
 <body>
@@ -62,10 +73,11 @@ const items=[
 ["🚴","จักรยานออกกำลังกาย","จักรยานออกกำลังกายแบบปั่นอยู่กับที่ ปั่นไปดูซีรีส์ไปได้โดยไม่ต้องออกไปเจอแดดหรือรถบนถนน เหมาะกับคนที่อยากเพิ่มกิจกรรมในแต่ละวัน",1985,"https://s.shopee.co.th/1Cu6Msq6B","จักรยานออกกำลังกาย","ปั่นออกกำลังกายในบ้าน"],
 ["🌀","แผ่นสั่นกระชับสัดส่วน","แผ่นสั่นสำหรับยืนหรือใช้ร่วมกับท่าออกกำลังกายง่ายๆ ที่บ้าน ควรใช้ร่วมกับการออกกำลังกายและการกินที่เหมาะสม ผลลัพธ์แตกต่างกันในแต่ละคน และควรปรึกษาแพทย์หากมีโรคประจำตัว",1250,"https://s.shopee.co.th/9pgpoVxeFm","แผ่นสั่น","ใช้ร่วมกับการออกกำลังกายประจำวัน"]];
 function fb(img,i){const n=+(img.dataset.n||0)+1;const e=['jpg','png','jpeg'];if(n<e.length){img.dataset.n=n;img.src='f'+(i+1)+'.'+e[n];}else{img.outerHTML='<div class="icon">'+items[i][0]+'</div>';}}
+const LZ=["https://s.lazada.co.th/s.0lyHsa","https://s.lazada.co.th/s.0lyvkD","https://s.lazada.co.th/s.0lyKzG","https://s.lazada.co.th/s.0lyzFw","https://s.lazada.co.th/s.0lBUAu","https://s.lazada.co.th/s.0lBSvX","https://s.lazada.co.th/s.0lBXxK","https://s.lazada.co.th/s.0lBbcU"];
 const list=document.getElementById("list");
 items.forEach((it,i)=>{
   const d=document.createElement("div");d.className="item";
-  d.innerHTML=`<div class="num">${i+1}</div><img class="pic" src="f${i+1}.jpg" alt="${it[1]}" onerror="fb(this,${i})"><div><h3>${it[1]}</h3><p>${it[2]}</p><span class="price">฿${it[3].toLocaleString("en-US")}</span><a class="buy" href="${it[4]}" target="_blank" rel="noopener">สั่งซื้อ</a><div class="spec"><div><b>ประเภท :</b> ${it[5]}</div><div><b>ใช้สำหรับ :</b> ${it[6]}</div><div><b>พิกัด :</b> Shopee</div></div></div>`;
+  d.innerHTML=`<div class="head"><div class="num">${i+1}</div><h3>${it[1]}</h3></div><img class="big" src="f${i+1}.jpg" alt="${it[1]}" onerror="fb(this,${i})"><p>${it[2]}</p><div class="spec"><div><b>ประเภท :</b> ${it[5]}</div><div><b>ใช้สำหรับ :</b> ${it[6]}</div><div><b>ราคา :</b> ${it[3].toLocaleString("en-US")} บาท</div><div><b>พิกัด :</b> <span class="btns"><a class="buy" href="${it[4]}" target="_blank" rel="noopener sponsored">Shopee</a><a class="buy lz" href="${LZ[i]}" target="_blank" rel="noopener sponsored">Lazada</a></span></div></div>`;
   list.appendChild(d);
 });
 </script>
