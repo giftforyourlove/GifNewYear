@@ -78,10 +78,11 @@ const items=[
 ["🫙","เซ็ตยาหม่อง","เซ็ตยาหม่องขนาดพกพา กลิ่นสมุนไพรที่หลายคนคุ้นเคย เหมาะกับคนที่ใช้เป็นประจำ หรือเป็นของขวัญให้ผู้ใหญ่ที่เราอยากแสดงความใส่ใจ",299,"https://s.shopee.co.th/8poIGwqJY7","ยาหม่อง","พกติดกระเป๋า ใช้ตามคำแนะนำบนฉลากสินค้า"],
 ["🥣","เซตถ้วยเซรามิก","เซตถ้วยเซรามิกลายเรียบสวย ใช้ใส่อาหารหรือเครื่องดื่มได้ทุกวัน เหมาะกับคนชอบแต่งโต๊ะอาหารหรือของใช้สไตล์มินิมอล",299,"https://s.shopee.co.th/6VQNUj2o26","ถ้วยเซรามิก","ใส่อาหารและเครื่องดื่ม"]];
 function fb(img,i){const n=+(img.dataset.n||0)+1;const e=['jpg','png','jpeg'];if(n<e.length){img.dataset.n=n;img.src='p'+(i+1)+'.'+e[n];}else{img.outerHTML='<div class="icon">'+items[i][0]+'</div>';}}
+const LZ=["https://s.lazada.co.th/s.0OkxuG","https://s.lazada.co.th/s.0OkxwH","https://s.lazada.co.th/s.0OkxBQ","https://s.lazada.co.th/s.0OkCaT","https://s.lazada.co.th/s.0OkC31","https://s.lazada.co.th/s.0OkCUm","https://s.lazada.co.th/s.0OkCgZ","https://s.lazada.co.th/s.0OPhFR","https://s.lazada.co.th/s.0OPhxc","https://s.lazada.co.th/s.0OPhCt"];
 const list=document.getElementById("list");
 items.forEach((it,i)=>{
   const d=document.createElement("div");d.className="item";
-  d.innerHTML=`<div class="head"><div class="num">${i+1}</div><h3>${it[1]}</h3></div><img class="big" src="p${i+1}.jpg" alt="${it[1]}" onerror="fb(this,${i})"><p>${it[2]}</p><div class="spec"><div><b>ประเภท :</b> ${it[5]}</div><div><b>ใช้สำหรับ :</b> ${it[6]}</div><div><b>ราคา :</b> ${it[3].toLocaleString("en-US")} บาท</div><div><b>พิกัด :</b> <span class="btns"><a rel="sponsored noopener" class="buy" href="${it[4]}" target="_blank">Shopee</a></span></div></div>`;
+  d.innerHTML=`<div class="head"><div class="num">${i+1}</div><h3>${it[1]}</h3></div><img class="big" src="p${i+1}.jpg" alt="${it[1]}" onerror="fb(this,${i})"><p>${it[2]}</p><div class="spec"><div><b>ประเภท :</b> ${it[5]}</div><div><b>ใช้สำหรับ :</b> ${it[6]}</div><div><b>ราคา :</b> ${it[3].toLocaleString("en-US")} บาท</div><div><b>พิกัด :</b> <span class="btns"><a rel="sponsored noopener" class="buy" href="${it[4]}" target="_blank">Shopee</a><a rel="sponsored noopener" class="buy lz" href="${LZ[i]}" target="_blank">Lazada</a></span></div></div>`;
   list.appendChild(d);
 });
 </script>
