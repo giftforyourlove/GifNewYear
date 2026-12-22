@@ -54,11 +54,23 @@ const demoProducts=[
 {name:'เซ็ตยาหม่อง',description:'พกพาสะดวก กลิ่นสมุนไพรคุ้นเคย',price:299,category:'ของใช้',emoji:'🫙',affiliate_url:'https://s.shopee.co.th/8poIGwqJY7'},
 {name:'เซตถ้วยเซรามิก',description:'ลายเรียบสวย ใช้ได้ทุกวัน',price:299,category:'ของใช้',emoji:'🥣',affiliate_url:'https://s.shopee.co.th/6VQNUj2o26'}
 ];
+const fitnessArticle={title:'8 เครื่องออกกำลังกาย งบไม่เกิน 2,000 บาท ออกกำลังกายที่บ้านได้ ไม่ต้องไปฟิตเนส',excerpt:'รวมเครื่องออกกำลังกายราคาเข้าถึงง่าย ตั้งแต่ลู่วิ่งพับได้ถึงจักรยานออกกำลังกาย ชอบชิ้นไหนก็กดสั่งซื้อได้เลย',content:'อยากออกกำลังกายที่บ้านแต่ไม่อยากลงทุนสูง ลองเลือกเครื่องออกกำลังกายที่ราคาไม่เกิน 2,000 บาท ตั้งแต่ลู่วิ่งพับได้ จักรยานออกกำลังกาย ไปจนถึงอุปกรณ์ชิ้นเล็กที่เก็บง่าย\n\nก่อนสั่งซื้อ อย่าลืมตรวจสอบราคา ขนาด น้ำหนักที่รองรับ และรายละเอียดสินค้าที่หน้าร้านอีกครั้ง',category:'ออกกำลังกาย',cover_emoji:'🏋️'};
+const fitnessProducts=[
+{name:'ลู่วิ่งพับได้',description:'พับเก็บได้ ประหยัดพื้นที่ วิ่งที่บ้านได้ทุกวัน',price:1799,category:'ออกกำลังกาย',emoji:'🏃',affiliate_url:'https://s.shopee.co.th/gSasyicaG'},
+{name:'เครื่องปีนบันได stepper Cadio',description:'ออกกำลังกายขาและสะโพก ขนาดเล็กวางได้ทุกมุมบ้าน',price:1490,category:'ออกกำลังกาย',emoji:'🪜',affiliate_url:'https://s.shopee.co.th/gSat4OWxE'},
+{name:'บาร์โหน',description:'ติดตั้งเพื่อฝึกโหนและบริหารร่างกายส่วนบน',price:1595,category:'ออกกำลังกาย',emoji:'🤸',affiliate_url:'https://s.shopee.co.th/8Ks21RkuV0'},
+{name:'แทรมโพลีน',description:'กระโดดออกกำลังกายที่บ้าน สนุกและไม่น่าเบื่อ',price:1688,category:'ออกกำลังกาย',emoji:'🤾',affiliate_url:'https://s.shopee.co.th/1Cu6AKIMc'},
+{name:'ม้านั่งดัมเบล',description:'ม้านั่งสำหรับเล่นดัมเบล ปรับใช้ได้หลายท่า',price:1234,category:'ออกกำลังกาย',emoji:'🏋️',affiliate_url:'https://s.shopee.co.th/8fUsQCJBNJ'},
+{name:'เครื่องบริหารหน้าท้อง',description:'อุปกรณ์ช่วยออกกำลังกายหน้าท้องที่บ้าน',price:1460,category:'ออกกำลังกาย',emoji:'💪',affiliate_url:'https://s.shopee.co.th/6fjo2YHo8g'},
+{name:'จักรยานออกกำลังกาย',description:'ปั่นอยู่กับที่ ดูทีวีไปด้วยได้',price:1985,category:'ออกกำลังกาย',emoji:'🚴',affiliate_url:'https://s.shopee.co.th/1Cu6Msq6B'},
+{name:'แผ่นสั่นกระชับสัดส่วน',description:'ยืนบนแผ่นสั่น ใช้ร่วมกับการออกกำลังกายประจำวัน',price:1250,category:'ออกกำลังกาย',emoji:'🌀',affiliate_url:'https://s.shopee.co.th/9pgpoVxeFm'}
+];
+const demos={a1:{article:demo,products:demoProducts},a2:{article:fitnessArticle,products:fitnessProducts}};
 const id=new URLSearchParams(location.search).get('id');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function productCard(p,i){return `<section class="product"><div class="number">${i+1}</div><div class="thumb">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">`:({ 'TYESO กระบอกน้ำเก็บอุณหภูมิ':'🧴','หินหอมระเหย':'🌿','เทียนหอม':'🕯️','ลูกกลิ้งบริหารหน้าท้อง':'🏋️','กล้องจิ๋วพวงกุญแจ':'📷','กล้องดิจิตอล':'📸','เซ็ตของขวัญ':'🎁','ชุดแก้วกาแฟ':'☕','เซ็ตยาหม่อง':'🫙','เซตถ้วยเซรามิก':'🥣'}[p.name]||'🛍️')}</div><div><h3>${esc(p.name)}</h3><p class="desc">${esc(p.description||'')}</p><div class="buyrow"><span class="price">฿${Number(p.price||0).toLocaleString('th-TH')}</span>${p.affiliate_url?`<a class="buy" href="${esc(p.affiliate_url)}" target="_blank" rel="nofollow sponsored noopener">สั่งซื้อ</a>`:''}</div></div></section>`}
+function productCard(p,i){return `<section class="product"><div class="number">${i+1}</div><div class="thumb">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">`:(p.emoji||{ 'TYESO กระบอกน้ำเก็บอุณหภูมิ':'🧴','หินหอมระเหย':'🌿','เทียนหอม':'🕯️','ลูกกลิ้งบริหารหน้าท้อง':'🏋️','กล้องจิ๋วพวงกุญแจ':'📷','กล้องดิจิตอล':'📸','เซ็ตของขวัญ':'🎁','ชุดแก้วกาแฟ':'☕','เซ็ตยาหม่อง':'🫙','เซตถ้วยเซรามิก':'🥣'}[p.name]||'🛍️')}</div><div><h3>${esc(p.name)}</h3><p class="desc">${esc(p.description||'')}</p><div class="buyrow"><span class="price">฿${Number(p.price||0).toLocaleString('th-TH')}</span>${p.affiliate_url?`<a class="buy" href="${esc(p.affiliate_url)}" target="_blank" rel="nofollow sponsored noopener">สั่งซื้อ</a>`:''}</div></div></section>`}
 async function load(){
- let a=demo,products=demoProducts,client=null;
+ const d=demos[id]||demos.a1;let a=d.article,products=d.products,client=null;
  if(window.TARIKA_CONFIG?.SUPABASE_URL&&window.TARIKA_CONFIG?.SUPABASE_ANON_KEY&&window.supabase){
   try{client=window.supabase.createClient(TARIKA_CONFIG.SUPABASE_URL,TARIKA_CONFIG.SUPABASE_ANON_KEY);
    if(id){const {data}=await client.from('articles').select('*').eq('id',id).eq('published',true).maybeSingle();if(data){a=data;const {data:links}=await client.from('article_products').select('sort_order,products(*)').eq('article_id',id).order('sort_order');products=(links||[]).map(x=>x.products).filter(p=>p&&p.active)}}
@@ -66,7 +78,7 @@ async function load(){
  }
  const countKey='tarika_article_views_'+(id||'demo');let views=Number(localStorage.getItem(countKey)||0)+1;localStorage.setItem(countKey,String(views));
  document.title=a.title+' | TARIKA';
- const cover=a.cover_image?`<div class="cover"><img src="${esc(a.cover_image)}" alt="${esc(a.title)}"></div>`:`<div class="cover" aria-label="ภาพของขวัญ">🎁</div>`;
+ const cover=a.cover_image?`<div class="cover"><img src="${esc(a.cover_image)}" alt="${esc(a.title)}"></div>`:`<div class="cover" aria-label="ภาพปก">${a.cover_emoji||'🎁'}</div>`;
  document.getElementById('article').innerHTML=`<div class="crumb">TARIKA › ${esc(a.category||'บทความ')}</div><h1>${esc(a.title)}</h1><div class="meta">แก้ไขล่าสุด ${new Date(a.updated_at||a.created_at||Date.now()).toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'})} · อ่าน ${views.toLocaleString('th-TH')} ครั้ง</div>
  <div class="actions"><a class="facebook" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}" target="_blank" rel="noopener">แชร์ Facebook</a><button onclick="window.open('https://line.me/R/msg/text/?'+encodeURIComponent(document.title+' '+location.href),'_blank')">LINE</button><button onclick="copyLink()">คัดลอกลิงก์</button></div>
  <div class="intro">${esc(a.excerpt||'ไอเดียของขวัญที่คัดสรรมาให้')}</div>${cover}

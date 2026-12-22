@@ -10,7 +10,7 @@
 <nav><a href="index.html">หน้าแรก</a><a href="#articles">บทความ</a><a href="#products">สินค้าแนะนำ</a><a href="#about">เกี่ยวกับ TARIKA</a></nav>
 <main>
 <section class="hero"><div><div class="eyebrow">TARIKA • GIFT & FINDS</div><h1>ไอเดียดี ๆ สำหรับ<br>ของขวัญที่ใช่</h1><p>รวมของขวัญและไอเทมน่าใช้ เลือกง่าย ใช้ได้จริง ในงบที่คุณกำหนด</p></div><div class="hero-art">🎁</div></section>
-<div class="section-head"><div><h2 id="articles">บทความล่าสุด</h2><p>ไอเดียและลิสต์ของน่าซื้อที่เราเลือกมาให้</p></div></div><div class="tools"><input id="search" placeholder="ค้นหาบทความหรือสินค้า..."><select id="category"><option value="">ทุกหมวดหมู่</option><option>ของขวัญ</option><option>ของใช้</option><option>ความงาม</option><option>ไลฟ์สไตล์</option></select></div><div id="articlesGrid" class="grid"></div>
+<div class="section-head"><div><h2 id="articles">บทความล่าสุด</h2><p>ไอเดียและลิสต์ของน่าซื้อที่เราเลือกมาให้</p></div></div><div class="tools"><input id="search" placeholder="ค้นหาบทความหรือสินค้า..."><select id="category"><option value="">ทุกหมวดหมู่</option><option>ของขวัญ</option><option>ของใช้</option><option>ความงาม</option><option>ไลฟ์สไตล์</option><option>ออกกำลังกาย</option></select></div><div id="articlesGrid" class="grid"></div>
 <div class="section-head"><div><h2 id="products">สินค้าแนะนำ</h2><p>ไอเทมน่าสนใจ พร้อมลิงก์สำหรับเลือกซื้อ</p></div></div><div id="productsGrid" class="grid"></div>
 <p class="fine">หมายเหตุ: TARIKA อาจได้รับค่าคอมมิชชันจากลิงก์ Affiliate โดยไม่มีค่าใช้จ่ายเพิ่มเติมสำหรับผู้ซื้อ โปรดตรวจสอบราคาและรายละเอียดล่าสุดที่ร้านค้าก่อนสั่งซื้อ</p>
 </main><footer class="foot" id="about">© <span id="year"></span> TARIKA ✲ · คัดสรรไอเดียดี ๆ ให้ทุกวัน</footer>
@@ -26,8 +26,17 @@ const demoProducts=[
 {id:'p7',name:'เซ็ตของขวัญ',description:'จัดชุดพร้อมให้ ไม่ต้องห่อเอง',price:239,category:'ของขวัญ',image_url:'',affiliate_url:'https://s.shopee.co.th/1qeXvyTcZ4'},
 {id:'p8',name:'ชุดแก้วกาแฟ',description:'เหมาะกับคนรักกาแฟและชา',price:159,category:'ของใช้',image_url:'',affiliate_url:'https://s.shopee.co.th/30qVKA22PR'},
 {id:'p9',name:'เซ็ตยาหม่อง',description:'พกพาสะดวก กลิ่นสมุนไพรคุ้นเคย',price:299,category:'ของใช้',image_url:'',affiliate_url:'https://s.shopee.co.th/8poIGwqJY7'},
-{id:'p10',name:'เซตถ้วยเซรามิก',description:'ลายเรียบสวย ใช้ได้ทุกวัน',price:299,category:'ของใช้',image_url:'',affiliate_url:'https://s.shopee.co.th/6VQNUj2o26'}];
-const demoArticles=[{id:'a1',title:'10 ของขวัญจับฉลาก งบไม่เกิน 300 บาท',excerpt:'รวมไอเดียของขวัญปีใหม่ที่ให้ได้ทั้งหญิงและชาย เลือกชิ้นที่ถูกใจได้เลย',category:'ของขวัญ',cover_image:'',content:'',published:true}];
+{id:'p10',name:'เซตถ้วยเซรามิก',description:'ลายเรียบสวย ใช้ได้ทุกวัน',price:299,category:'ของใช้',image_url:'',affiliate_url:'https://s.shopee.co.th/6VQNUj2o26'},
+{id:'p11',name:'ลู่วิ่งพับได้',description:'พับเก็บได้ ประหยัดพื้นที่ วิ่งที่บ้านได้ทุกวัน',price:1799,category:'ออกกำลังกาย',image_url:'',affiliate_url:'https://s.shopee.co.th/gSasyicaG'},
+{id:'p12',name:'เครื่องปีนบันได stepper Cadio',description:'ออกกำลังกายขาและสะโพก ขนาดเล็กวางได้ทุกมุมบ้าน',price:1490,category:'ออกกำลังกาย',image_url:'',affiliate_url:'https://s.shopee.co.th/gSat4OWxE'},
+{id:'p13',name:'บาร์โหน',description:'ติดตั้งเพื่อฝึกโหนและบริหารร่างกายส่วนบน',price:1595,category:'ออกกำลังกาย',image_url:'',affiliate_url:'https://s.shopee.co.th/8Ks21RkuV0'},
+{id:'p14',name:'แทรมโพลีน',description:'กระโดดออกกำลังกายที่บ้าน สนุกและไม่น่าเบื่อ',price:1688,category:'ออกกำลังกาย',image_url:'',affiliate_url:'https://s.shopee.co.th/1Cu6AKIMc'},
+{id:'p15',name:'ม้านั่งดัมเบล',description:'ม้านั่งสำหรับเล่นดัมเบล ปรับใช้ได้หลายท่า',price:1234,category:'ออกกำลังกาย',image_url:'',affiliate_url:'https://s.shopee.co.th/8fUsQCJBNJ'},
+{id:'p16',name:'เครื่องบริหารหน้าท้อง',description:'อุปกรณ์ช่วยออกกำลังกายหน้าท้องที่บ้าน',price:1460,category:'ออกกำลังกาย',image_url:'',affiliate_url:'https://s.shopee.co.th/6fjo2YHo8g'},
+{id:'p17',name:'จักรยานออกกำลังกาย',description:'ปั่นอยู่กับที่ ดูทีวีไปด้วยได้',price:1985,category:'ออกกำลังกาย',image_url:'',affiliate_url:'https://s.shopee.co.th/1Cu6Msq6B'},
+{id:'p18',name:'แผ่นสั่นกระชับสัดส่วน',description:'ยืนบนแผ่นสั่น ใช้ร่วมกับการออกกำลังกายประจำวัน',price:1250,category:'ออกกำลังกาย',image_url:'',affiliate_url:'https://s.shopee.co.th/9pgpoVxeFm'}];
+const demoArticles=[{id:'a1',title:'10 ของขวัญจับฉลาก งบไม่เกิน 300 บาท',excerpt:'รวมไอเดียของขวัญปีใหม่ที่ให้ได้ทั้งหญิงและชาย เลือกชิ้นที่ถูกใจได้เลย',category:'ของขวัญ',cover_image:'',content:'',published:true},
+{id:'a2',title:'8 เครื่องออกกำลังกาย งบไม่เกิน 2,000 บาท ออกกำลังกายที่บ้านได้ ไม่ต้องไปฟิตเนส',excerpt:'รวมเครื่องออกกำลังกายราคาเข้าถึงง่าย ตั้งแต่ลู่วิ่งพับได้ถึงจักรยานออกกำลังกาย ชอบชิ้นไหนก็กดสั่งซื้อได้เลย',category:'ออกกำลังกาย',cover_image:'',content:'',published:true}];
 let products=demoProducts,articles=demoArticles,client=null;
 if(window.TARIKA_CONFIG?.SUPABASE_URL&&window.TARIKA_CONFIG?.SUPABASE_ANON_KEY&&window.supabase){client=window.supabase.createClient(TARIKA_CONFIG.SUPABASE_URL,TARIKA_CONFIG.SUPABASE_ANON_KEY)}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
