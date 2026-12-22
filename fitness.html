@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>8 เครื่องออกกำลังกาย งบไม่เกิน 2,000 บาท</title>
+<meta name="description" content="รวม 8 เครื่องออกกำลังกายงบไม่เกิน 2,000 บาท ตั้งแต่ลู่วิ่งพับได้ถึงจักรยานออกกำลังกาย สำหรับออกกำลังที่บ้าน">
 <meta name="claude:search" content="หน้าเว็บแนะนำเครื่องออกกำลังกายราคาไม่เกิน 2,000 บาท 8 ชิ้น เช่น ลู่วิ่งพับได้ จักรยานออกกำลังกาย แทรมโพลีน มีการ์ดสินค้าพร้อมปุ่มสั่งซื้อ ดีไซน์คล้ายเว็บบทความสุขภาพ">
 <style>
 :root{--bg:#fff;--text:#1d2530;--muted:#6b7480;--brand:#4abcab;--soft:#e6f5f2;--card:#fff;--line:#e5e8ec;--btn:#ff6b4a;
@@ -77,7 +78,7 @@ const LZ=["https://s.lazada.co.th/s.0OWviH","https://s.lazada.co.th/s.0OWK4s","h
 const list=document.getElementById("list");
 items.forEach((it,i)=>{
   const d=document.createElement("div");d.className="item";
-  d.innerHTML=`<div class="head"><div class="num">${i+1}</div><h3>${it[1]}</h3></div><img class="big" src="f${i+1}.jpg" alt="${it[1]}" onerror="fb(this,${i})"><p>${it[2]}</p><div class="spec"><div><b>ประเภท :</b> ${it[5]}</div><div><b>ใช้สำหรับ :</b> ${it[6]}</div><div><b>ราคา :</b> ${it[3].toLocaleString("en-US")} บาท</div><div><b>พิกัด :</b> <span class="btns"><a class="buy" href="${it[4]}" target="_blank" rel="noopener sponsored">Shopee</a><a class="buy lz" href="${LZ[i]}" target="_blank" rel="noopener sponsored">Lazada</a></span></div></div>`;
+  d.innerHTML=`<div class="head"><div class="num">${i+1}</div><h3>${it[1]}</h3></div><img class="big" src="f${i+1}.jpg" alt="${it[1]}" onerror="fb(this,${i})"><p>${it[2]}</p><div class="spec"><div><b>ประเภท :</b> ${it[5]}</div><div><b>ใช้สำหรับ :</b> ${it[6]}</div><div><b>ราคา :</b> ${it[3].toLocaleString("en-US")} บาท</div><div><b>พิกัด :</b> <span class="btns"><a rel="sponsored noopener" class="buy" href="${it[4]}" target="_blank">Shopee</a><a rel="sponsored noopener" class="buy lz" href="${LZ[i]}" target="_blank">Lazada</a></span></div></div>`;
   list.appendChild(d);
 });
 </script>
