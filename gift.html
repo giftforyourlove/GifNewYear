@@ -23,10 +23,9 @@ main{max-width:760px;margin:auto;padding:16px 20px 40px}
 h1{font-size:28px;line-height:1.35;margin:12px 0}
 .meta{font-size:14px;color:var(--muted)}
 .share{display:flex;gap:10px;margin:14px 0}
-.share span,.share a{border:1px solid var(--line);border-radius:20px;padding:4px 14px;font-size:14px;color:var(--muted);text-decoration:none}
-.share a{background:#1877f2;border-color:#1877f2;color:#fff}
+.share a{background:#1877f2;border-radius:20px;padding:4px 14px;font-size:14px;color:#fff;text-decoration:none}
 .summary{background:var(--soft);border-radius:12px;padding:16px;font-weight:700;text-align:center}
-.hero{height:220px;border-radius:12px;margin:20px 0;display:flex;align-items:center;justify-content:center;font-size:90px;background:linear-gradient(135deg,#d7263d,#ff8a5c)}
+.hero{height:220px;border-radius:12px;margin:20px 0;display:flex;align-items:center;justify-content:center;font-size:90px;background:linear-gradient(135deg,#1f7a6d,#4abcab)}
 .item{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
 .num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
 .icon{font-size:44px;flex:none}
@@ -35,10 +34,21 @@ h1{font-size:28px;line-height:1.35;margin:12px 0}
 .item p{margin:0 0 8px;color:var(--muted);font-size:14px}
 .price{color:var(--btn);font-weight:800;font-size:18px;margin-right:10px}
 .item .buy{background:var(--btn);color:#fff;border-radius:8px;padding:8px 14px;font-size:14px;text-decoration:none;display:inline-block}
-#msg{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1d2530;color:#fff;padding:10px 18px;border-radius:20px;display:none}
 .spec{margin-top:10px;font-size:14px;color:var(--muted)}.spec b{color:var(--text)}
 .item>div:last-child{flex:1;min-width:0}
 .note{background:var(--soft);border-radius:12px;padding:14px;margin-top:22px;font-size:13px;color:var(--muted)}
+
+.item{display:block;border:0;background:none;padding:0 0 30px;margin:0 0 34px;border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.item h3{margin:0;font-size:22px;line-height:1.4}
+.big{width:100%;max-height:560px;object-fit:contain;border-radius:14px;background:var(--soft);display:block}
+.icon{height:260px;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:110px}
+.item p{margin:16px 0 12px;font-size:16px;line-height:1.85;color:var(--text)}
+.spec{margin-top:0;font-size:15px;line-height:1.9}
+.spec a{color:var(--btn);font-weight:700;text-decoration:underline}
+.btns{display:inline-flex;gap:8px;flex-wrap:wrap;vertical-align:middle}
+.item .buy.lz{background:#0f146d}
+.hero{height:220px;border-radius:12px;margin:20px 0;display:flex;align-items:center;justify-content:center;font-size:90px;background:linear-gradient(135deg,#d7263d,#ff8a5c)}
 </style>
 </head>
 <body>
@@ -71,7 +81,7 @@ function fb(img,i){const n=+(img.dataset.n||0)+1;const e=['jpg','png','jpeg'];if
 const list=document.getElementById("list");
 items.forEach((it,i)=>{
   const d=document.createElement("div");d.className="item";
-  d.innerHTML=`<div class="num">${i+1}</div><img class="pic" src="p${i+1}.jpg" alt="${it[1]}" onerror="fb(this,${i})"><div><h3>${it[1]}</h3><p>${it[2]}</p><span class="price">฿${it[3]}</span><a rel="sponsored noopener" class="buy" href="${it[4]}" target="_blank">สั่งซื้อ</a><div class="spec"><div><b>ประเภท :</b> ${it[5]}</div><div><b>ใช้สำหรับ :</b> ${it[6]}</div><div><b>พิกัด :</b> Shopee</div></div></div>`;
+  d.innerHTML=`<div class="head"><div class="num">${i+1}</div><h3>${it[1]}</h3></div><img class="big" src="p${i+1}.jpg" alt="${it[1]}" onerror="fb(this,${i})"><p>${it[2]}</p><div class="spec"><div><b>ประเภท :</b> ${it[5]}</div><div><b>ใช้สำหรับ :</b> ${it[6]}</div><div><b>ราคา :</b> ${it[3].toLocaleString("en-US")} บาท</div><div><b>พิกัด :</b> <span class="btns"><a rel="sponsored noopener" class="buy" href="${it[4]}" target="_blank">Shopee</a></span></div></div>`;
   list.appendChild(d);
 });
 </script>
